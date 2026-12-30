@@ -83,16 +83,16 @@ accepts updates signed with the same key.
   `assembleRelease` -> `apksigner verify` -> SHA-256 checksum -> GitHub
   Release.
 - Tools: Node 24, Java 21, Gradle 9.8.2 (`gradle/actions/setup-gradle`), Android
-  SDK platform 37 and build-tools 37.0.0.
+  SDK platform 37.0 and build-tools 37.0.0.
 - Output: GitHub Release `Cash App Android v<version>` with tag
   `android-v<version>` and assets `cash-app-v<version>.apk` and
   `cash-app-v<version>.apk.sha256`.
 - Download URL pattern:
   `https://github.com/countryclubpress-beep/fintech-app/releases/download/android-v<version>/cash-app-v<version>.apk`
 
-Note: GitHub Release assets of a **private** repository require a GitHub login
-for download. Make the repository public (or host the APK on a public file
-host) to get an anonymous shareable download link.
+The repository is public, so GitHub Release assets download without a GitHub
+login. If the repository is changed back to private, release downloads will
+require a GitHub login (or host the APK on another public file host).
 
 ## Install on Android
 
