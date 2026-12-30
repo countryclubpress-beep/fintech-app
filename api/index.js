@@ -1,9 +1,11 @@
-// Vercel Function for every /api/* request.
+// Vercel Function entry for the API.
 //
-// Vercel serves the Vite app as static files and runs the files in /api as
-// functions. This catch-all entry passes API requests to the existing Worker
-// backend (server/worker.js). It does not change any route, auth rule, cookie
-// setting, wallet function, or response shape.
+// Vercel serves the Vite app as static files and runs this file as one
+// function. vercel.json rewrites every /api/* request to /api, and the fetch
+// handler below receives those requests for all HTTP methods. It passes each
+// request to the existing Worker backend (server/worker.js). It does not
+// change any route, auth rule, cookie setting, wallet function, or response
+// shape.
 import worker from '../server/worker.js';
 
 // Read runtime settings from Vercel Environment Variables. Vercel has no
@@ -57,30 +59,8 @@ async function handle(request) {
   }
 }
 
-export function GET(request) {
-  return handle(request);
-}
-
-export function POST(request) {
-  return handle(request);
-}
-
-export function PUT(request) {
-  return handle(request);
-}
-
-export function PATCH(request) {
-  return handle(request);
-}
-
-export function DELETE(request) {
-  return handle(request);
-}
-
-export function OPTIONS(request) {
-  return handle(request);
-}
-
-export function HEAD(request) {
-  return handle(request);
-}
+export default {
+  fetch(request) {
+    return handle(request);
+  },
+};

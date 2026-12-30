@@ -79,9 +79,10 @@ deployed with the frontend.
      response" error instead of a raw JavaScript TypeError.
    - `errorMessage()` always returns a non-empty readable string and never
      `[object Object]`.
-2. **`api/[...path].js`** (new)
-   - Vercel Function that catches every `/api/*` request and forwards it to the
-     existing `worker.fetch(request, env, ctx)`.
+2. **`api/index.js`** (new)
+   - Vercel Function with a `fetch` handler that receives every `/api/*`
+     request for all HTTP methods and forwards it to the existing
+     `worker.fetch(request, env, ctx)`.
    - Reads `BACKEND_MODE`, `APP_ORIGIN`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
      `SUPABASE_SERVICE_ROLE_KEY`, and optional Stripe/admin vars from
      `process.env`.
@@ -89,10 +90,15 @@ deployed with the frontend.
      Supabase values return the Worker's readable 503
      `supabase_not_configured` JSON error.
    - Has its own readable JSON 500 fallback.
+   - Note: a catch-all file named `api/[...path].js` matched only one path
+     segment on Vercel (nested paths such as `/api/auth/login` returned the
+     platform 404), so the function uses the documented `api/index.js` entry
+     with a rewrite from `/api/:path*`.
 3. **`vercel.json`** (new)
+   - Rewrites `/api/:path*` to `/api` so every API path reaches `api/index.js`.
    - Rewrites `/reset-password`, `/auth/callback`, `/admin` and `/admin/:path*`
      to `/index.html`, because `App.tsx` reads those paths on the client and
-     Vercel serves static files only. API paths are not touched.
+     Vercel serves static files only.
 4. **`.env.example`**
    - Same variable names, grouped into required Supabase/Vercel settings and
      optional sections. No values.
