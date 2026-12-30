@@ -23,6 +23,8 @@ shots/
 *.p12
 *.pfx
 *.keystore
+*.jks
+key.properties
 id_rsa*
 id_ed25519*
 
@@ -32,6 +34,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Android build output and local signing files
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
 
 # Editor and OS files
 .DS_Store

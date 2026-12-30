@@ -13,6 +13,9 @@
     "test:backend": "node scripts/migrate/test-sql.mjs && node scripts/migrate/test-worker.mjs && node scripts/migrate/test-migration.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/splash-screen": "^9.0.3",
     "@fontsource-variable/inter": "^5.1.0",
     "lucide-react": "^0.468.0",
     "qrcode.react": "^4.2.0",
@@ -20,6 +23,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "@electric-sql/pglite": "^0.6.4",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
