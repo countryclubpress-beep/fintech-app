@@ -1,136 +1,108 @@
-# Android app (Capacitor)
+# Android App (Capacitor)
 
-Date: 2026-12-30
+This repository packages the existing web application as a native Android app
+with Capacitor. The web app, backend functions, Supabase configuration and
+Vercel settings are unchanged.
 
 ## Summary
-
-The existing Vite web app is packaged as a Capacitor Android app.
 
 | Item | Value |
 | --- | --- |
 | Application ID | `com.countryclubpress.fintechapp` |
-| App name | Cash App |
-| Web app / backend origin | `https://fintech-app-pied-six.vercel.app` |
-| Minimum Android | Android 8.0 (API 26) |
-| Version name | `package.json` version (`1.0.0`) |
-| Version code | `1` in `android/app/build.gradle` |
-| Release tag | `android-v<version>` (for example `android-v1.0.0`) |
-| APK asset | `cash-app-v<version>.apk` (for example `cash-app-v1.0.0.apk`) |
+| App name | `Cash App` |
+| Capacitor | 9.x (`@capacitor/core`, `@capacitor/android`, `@capacitor/cli`) |
+| Minimum Android | 8.0 (API 26) |
+| Compile / target SDK | 37 |
+| Version | From `package.json` (`version` -> `versionName`, `versionCode` in `android/app/build.gradle`) |
+| Production origin | https://fintech-app-pied-six.vercel.app |
+| Release tag | `android-v<version>` |
+| Release assets | `cash-app-v<version>.apk`, `cash-app-v<version>.apk.sha256` |
 
-## How the app talks to production
+## How the Android app loads the web app
 
-`capacitor.config.ts` sets `server.url` to the public production HTTPS site
-(`https://fintech-app-pied-six.vercel.app`). The WebView loads the production
-site directly, so it has the same origin as the backend API. Existing session
-cookies (`HttpOnly; SameSite=Lax; Secure`), `credentials: 'same-origin'` fetch
-calls, and the `/api/events` stream work without CORS or cookie changes. The
-app never points to a local development server.
+`capacitor.config.ts` sets `server.url` to the production Vercel origin
+(`https://fintech-app-pied-six.vercel.app`). The Android WebView therefore loads
+the deployed app directly, exactly like a browser visit to production. Because
+the page, API routes and Supabase calls share this one HTTPS origin:
 
-Cleartext HTTP is disabled in three places:
+- session cookies (`HttpOnly`, `Secure`, `SameSite=Lax`) work as on the web,
+- `/api/*` requests and server-sent events go to the same production origin,
+- the Supabase backend connection and auth rules stay as deployed,
+- no local server, second database or second auth system is used.
 
-- `server.cleartext: false` and `android.allowMixedContent: false` in
-  `capacitor.config.ts`
-- `android:usesCleartextTraffic="false"` in `AndroidManifest.xml`
-- `android/app/src/main/res/xml/network_security_config.xml`
+Only HTTPS is allowed. `android:usesCleartextTraffic="false"` in
+`AndroidManifest.xml` and `res/xml/network_security_config.xml` block cleartext
+traffic. `allowNavigation` is limited to the production host.
 
-The app uses the existing Supabase-backed production API. No database, auth
-system, backend route, web UI, or Vercel configuration was changed.
+## Branding
 
-## Branding and launch screen
-
-- Name: `Cash App` (`android/app/src/main/res/values/strings.xml`).
-- App icon: adaptive icon built from the existing site logo
-  (`public/logo.svg`) as vector drawables. Background color is `#00E000`;
-  foreground is the white dollar glyph
-  (`res/drawable/ic_launcher_foreground.xml`). The project has no legacy PNG
-  icons because minimum Android is API 26 (adaptive icons are supported).
-- Launch screen: dark `#131315` vector splash with the green rounded logo mark
-  and white dollar glyph (`res/drawable/splash.xml`). Android 12+ uses
-  `Theme.SplashScreen` in `res/values/styles.xml` with
-  `windowSplashScreenBackground` and `windowSplashScreenAnimatedIcon`;
-  `@capacitor/splash-screen` is configured in `capacitor.config.ts`.
+The native launcher icon and launch screen reuse the existing brand logo and
+colors from `public/logo.svg`: black background (`#131315`), Cash green
+(`#00E000`) rounded mark, white dollar sign. Resources are vector drawables
+(`res/drawable/ic_launcher_foreground.xml`, `res/drawable/splash.xml`,
+`res/values/ic_launcher_background.xml`, `res/values/colors.xml`,
+`res/values/styles.xml`) plus adaptive icon descriptors in
+`res/mipmap-anydpi-v26/`. No PNG image assets are committed.
 
 ## Versioning
 
-1. Set the new version in `package.json` (for example `1.0.1`). The Gradle
-   build reads `versionName` from `package.json`.
-2. Increase `versionCode` by one in `android/app/build.gradle`.
-3. Commit and push to `main` (or run the workflow manually). The workflow
-   publishes `android-v<version>` with `cash-app-v<version>.apk`.
+- `versionName` = `version` in `package.json` (currently `1.0.0`).
+- `versionCode` is set in `android/app/build.gradle` and must increase for each
+  release (currently `1`).
+- A push to `main` that changes Android/web inputs, or a manual
+  `workflow_dispatch` run, builds the release.
 
-Android requires every update to use a higher `versionCode`.
+## Release signing
 
-## Signing
+The workflow signs the release APK with a keystore supplied only through
+GitHub Actions secrets. Nothing secret is committed; `*.jks`, `*.keystore` and
+`key.properties` are ignored.
 
-The release APK is signed with a dedicated RSA 2048-bit PKCS12 keystore stored
-only in GitHub Actions repository secrets. Keystore files and passwords are not
-in the repository; `.gitignore` excludes `*.jks`, `*.keystore`, and
-`key.properties`.
-
-Required repository secrets (`Settings -> Secrets and variables -> Actions`):
+Required repository secrets:
 
 | Secret | Purpose |
 | --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | Base64 text of the PKCS12 release keystore |
+| `ANDROID_KEYSTORE_BASE64` | Base64 of the release keystore (`.jks`/`.keystore`, PKCS12) |
 | `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
-| `ANDROID_KEY_ALIAS` | Key alias (`cash-app-release`) |
+| `ANDROID_KEY_ALIAS` | Key alias in the keystore |
 | `ANDROID_KEY_PASSWORD` | Key password |
 
-`android/app/build.gradle` reads the keystore from `ANDROID_KEYSTORE_PATH`,
-which the workflow writes from `ANDROID_KEYSTORE_BASE64` into the runner's
-temporary folder. The workflow checks that all four secrets exist, builds
-`assembleRelease`, and verifies the APK with `apksigner verify --print-certs`.
+`android/app/build.gradle` reads these values from `ANDROID_KEYSTORE_PATH`,
+`ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`
+environment variables, which the workflow sets from the secrets above.
 
-Do not rotate or delete these secrets unless you intend to sign future updates
-with a new key. Android only accepts an update when it has the same signing
-key as the installed app.
+To rotate the signing key: create a new keystore, update the four secrets, then
+run the workflow with `workflow_dispatch`. Keep the keystore safe; Android only
+accepts updates signed with the same key.
 
 ## GitHub Actions workflow
 
-File: `.github/workflows/android-release.yml`
+`.github/workflows/android-release.yml` runs on `ubuntu-latest`:
 
-- Runs on pushes to `main` that touch Android, Capacitor, web source, or this
-  workflow, and on manual `workflow_dispatch`.
-- Steps: sync `package-lock.json` if `package.json` changed -> `npm ci` ->
-  `npm run build` -> `npx cap sync android` -> Gradle `assembleRelease` ->
-  `apksigner verify` -> SHA-256 checksum -> GitHub Release.
-- Uses Gradle 9.8.2 through `gradle/actions/setup-gradle` and Android SDK
-  platform 37 / build-tools 37.0.0.
-- Creates or updates release `android-v<version>` and attaches
-  `cash-app-v<version>.apk` plus its `.sha256` file.
-- Uses `GITHUB_TOKEN` with `contents: write`; no personal tokens are stored.
+- Steps: `npm ci` -> `npm run build` -> `npx cap sync android` -> Gradle
+  `assembleRelease` -> `apksigner verify` -> SHA-256 checksum -> GitHub
+  Release.
+- Tools: Node 24, Java 21, Gradle 9.8.2 (`gradle/actions/setup-gradle`), Android
+  SDK platform 37 and build-tools 37.0.0.
+- Output: GitHub Release `Cash App Android v<version>` with tag
+  `android-v<version>` and assets `cash-app-v<version>.apk` and
+  `cash-app-v<version>.apk.sha256`.
+- Download URL pattern:
+  `https://github.com/countryclubpress-beep/fintech-app/releases/download/android-v<version>/cash-app-v<version>.apk`
+
+Note: GitHub Release assets of a **private** repository require a GitHub login
+for download. Make the repository public (or host the APK on a public file
+host) to get an anonymous shareable download link.
 
 ## Install on Android
 
-1. Open the APK download URL on the Android device.
-2. When asked, allow the browser or file manager to install unknown apps.
-3. Open the downloaded APK and tap **Install**.
-4. Open **Cash App** and sign in with an existing account.
+1. Open the APK download link on the Android phone or tablet.
+2. Download `cash-app-v<version>.apk`.
+3. Open the downloaded file. If Android asks, allow installs from the browser
+   or file manager (Settings -> Apps -> Special access -> Install unknown apps).
+4. Tap **Install**, then open **Cash App**.
+5. Sign in with the existing account. The app loads the production site over
+   HTTPS and uses the same Supabase backend as the website.
 
-If the repository is private, GitHub Release downloads require a signed-in
-GitHub account with repository access. To make the release URL public for any
-Android user, the repository must be public (or the APK must be shared through
-a public host).
-
-## Local build (without secrets)
-
-```sh
-npm ci
-npm run build
-npx cap sync android
-cd android
-gradle assembleRelease
-```
-
-The release build needs Gradle 9.8.2, JDK 21, Android SDK 37, and the keystore
-environment variables listed above. To use the Gradle wrapper instead:
-
-```sh
-cd android
-gradle wrapper --gradle-version 9.8.2
-./gradlew assembleRelease
-```
-
-Without the signing variables, Gradle produces an unsigned release APK at
-`android/app/build/outputs/apk/release/app-release-unsigned.apk`, which cannot
-be installed as a release update.
+Optional: compare the SHA-256 of the downloaded file with the published
+`.sha256` asset.
