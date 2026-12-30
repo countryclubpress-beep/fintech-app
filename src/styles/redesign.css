@@ -1,0 +1,2250 @@
+/* ==========================================================================
+   Cash App-inspired redesign layer (loaded after the legacy stylesheets).
+   Sections:
+     1. Shell and global primitives
+     2. Floating three-control navigation
+     3. Primary screen: Money / Home (dark)
+     4. Primary screen: Activity (dark)
+     5. Primary screen: Virtual card (dark)
+     6. Primary screen: Pay keypad (green)
+     7. Light working screens (Profile, Cashier, Invest, sheets, portal)
+     8. Motion
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shell and global primitives
+   -------------------------------------------------------------------------- */
+
+html.dark-top,
+html.dark-top body,
+html.dark-top .stage {
+  background: #000;
+}
+
+.app-shell {
+  background: var(--ca-white);
+}
+
+html.dark-top .app-shell,
+html.dark-top .phone {
+  background: #000;
+}
+
+.screen {
+  inset: 0;
+  padding: calc(var(--safe-top) + 8px) calc(var(--ca-screen-x) + var(--safe-right))
+    calc(98px + var(--safe-bottom)) calc(var(--ca-screen-x) + var(--safe-left));
+  background: var(--ca-white);
+  color: var(--ca-text);
+  animation: caScreenIn var(--ca-dur-screen) var(--ca-ease);
+}
+
+body {
+  font-family: var(--ca-font);
+}
+
+.round-btn {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--ca-surface-2);
+  box-shadow: none;
+  color: var(--ca-ink);
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.round-btn:hover {
+  background: var(--ca-surface-3);
+}
+
+.round-btn:active {
+  transform: scale(0.94);
+}
+
+.round-btn.subtle {
+  background: var(--ca-surface-2);
+  box-shadow: none;
+}
+
+.screen-top {
+  min-height: 56px;
+  padding: 4px 0;
+}
+
+.screen-top h1 {
+  color: var(--ca-ink);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.screen-header {
+  min-height: 56px;
+  padding: 4px 0 10px;
+}
+
+.screen-header h1 {
+  color: var(--ca-ink);
+  font-size: var(--ca-text-hero);
+  font-weight: 780;
+  letter-spacing: var(--ca-track-tight);
+  line-height: 1.08;
+}
+
+.section-head {
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.section-title,
+.section-head h2 {
+  color: var(--ca-ink);
+  font-size: 22px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+}
+
+.text-btn {
+  color: var(--ca-green-strong);
+  font-weight: 620;
+}
+
+/* Pill buttons */
+.btn {
+  height: var(--ca-control);
+  border-radius: var(--ca-radius-pill);
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  transition:
+    transform var(--ca-dur-press) var(--ca-ease),
+    background var(--ca-dur-fast) var(--ca-ease),
+    opacity var(--ca-dur-fast) var(--ca-ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.btn-black,
+.btn-primary {
+  background: var(--ca-black);
+  color: #fff;
+}
+
+.btn-black:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background: #1f1f21;
+}
+
+.btn-soft,
+.btn-surface {
+  background: var(--ca-surface-2);
+  color: var(--ca-ink);
+}
+
+.btn-soft:hover:not(:disabled),
+.btn-surface:hover:not(:disabled) {
+  background: var(--ca-surface-3);
+}
+
+.btn-lg {
+  height: 56px;
+  font-size: 17px;
+}
+
+.btn-sm {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* Inputs and search fields */
+.field-input,
+.note-input {
+  border-color: transparent;
+  border-radius: var(--ca-radius-control);
+  background: var(--ca-surface-2);
+}
+
+.search-box {
+  height: 50px;
+  border-radius: var(--ca-radius-control);
+  background: var(--ca-surface-2);
+}
+
+.search-box:focus-within {
+  background: #eaeaea;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Empty states */
+.empty-card {
+  gap: 6px;
+  padding: 22px 20px;
+  border-radius: var(--ca-radius-tile);
+  background: var(--ca-surface-2);
+  box-shadow: none;
+  color: var(--ca-text-2);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.empty-card strong {
+  color: var(--ca-ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+/* Shared transaction rows (light screens) */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 2px;
+  border-radius: 16px;
+  text-align: left;
+  transition: background var(--ca-dur-fast) var(--ca-ease);
+}
+
+.tx-row:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.tx-visual {
+  flex: none;
+}
+
+.tx-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tx-title {
+  overflow: hidden;
+  color: var(--ca-ink);
+  font-size: 16.5px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-sub {
+  overflow: hidden;
+  color: var(--ca-text-2);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-when {
+  color: var(--ca-text-3);
+  font-size: 13px;
+}
+
+.tx-right {
+  flex: none;
+  text-align: right;
+}
+
+.tx-amount {
+  color: var(--ca-ink);
+  font-size: 16.5px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.tx-amount.in {
+  color: var(--ca-success);
+}
+
+/* Bottom sheets */
+.sheet {
+  padding: 8px calc(20px + var(--safe-right)) calc(24px + var(--safe-bottom))
+    calc(20px + var(--safe-left));
+  border-radius: var(--ca-radius-sheet) var(--ca-radius-sheet) 0 0;
+  box-shadow: var(--ca-shadow-sheet);
+  animation: caSheetUp var(--ca-dur-sheet) var(--ca-ease);
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 5px;
+  margin: 2px auto 12px;
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.sheet-head {
+  margin-bottom: 12px;
+}
+
+.sheet-head h2 {
+  color: var(--ca-ink);
+  font-size: 22px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+
+.sheet-backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Shared dark-screen glass circle buttons and avatars */
+.ca-glass-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  background: rgba(28, 28, 30, 0.72);
+  color: #fff;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.ca-glass-btn:hover {
+  background: rgba(46, 46, 50, 0.86);
+}
+
+.ca-glass-btn:active {
+  transform: scale(0.94);
+}
+
+.ca-avatar-btn {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #222;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+  transition: transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.ca-avatar-btn .avatar {
+  box-shadow: none;
+}
+
+.ca-avatar-btn:active {
+  transform: scale(0.94);
+}
+
+.cash-home :focus-visible,
+.cash-activity :focus-visible,
+.cash-card-screen :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Shared dark empty state */
+.cash-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 28px 20px;
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-dark-surface-1);
+  text-align: center;
+}
+
+.cash-empty strong {
+  color: var(--ca-dark-text);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.cash-empty span {
+  max-width: 260px;
+  color: var(--ca-dark-text-3);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cash-empty-btn {
+  height: 42px;
+  margin-top: 10px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 640;
+}
+
+.cash-empty-btn:active {
+  transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   2. Floating three-control navigation
+   -------------------------------------------------------------------------- */
+
+.nav-dock {
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(84px + var(--safe-bottom));
+  padding: 8px calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+  background: transparent;
+  pointer-events: none;
+}
+
+.nav-dock.dark {
+  background: #000;
+}
+
+.bottom-nav.cash-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--ca-nav-width);
+  max-width: calc(100% - 8px);
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--ca-shadow-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  pointer-events: auto;
+}
+
+.cash-nav-dark,
+.bottom-nav.cash-nav-dark {
+  background: rgba(22, 22, 24, 0.92);
+  box-shadow: var(--ca-shadow-glass-dark);
+}
+
+.cash-nav-green,
+.bottom-nav.cash-nav-green {
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.cash-nav-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 52px;
+  border-radius: 999px;
+  color: #8e8e93;
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    color var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-nav-btn:hover {
+  color: var(--ca-ink);
+}
+
+.cash-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.cash-nav-light .cash-nav-btn.active {
+  color: var(--ca-ink);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.cash-nav-dark .cash-nav-btn {
+  color: #b8b8bd;
+}
+
+.cash-nav-dark .cash-nav-btn:hover {
+  color: #fff;
+}
+
+.cash-nav-dark .cash-nav-btn.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cash-nav-green .cash-nav-btn {
+  color: rgba(4, 20, 10, 0.72);
+}
+
+.cash-nav-green .cash-nav-btn.active {
+  color: var(--ca-green-ink);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.cash-nav-dollar {
+  color: inherit;
+  font-size: 27px;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.cash-nav .nav-badge {
+  position: absolute;
+  top: 3px;
+  right: 15px;
+  display: grid;
+  place-items: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ca-red);
+  box-shadow: 0 0 0 2px #000;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 720;
+  line-height: 1;
+}
+
+.cash-nav-white .cash-nav-btn .nav-badge {
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.cash-nav-dot {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ca-red);
+}
+
+.cash-nav-dark .cash-nav-dot {
+  box-shadow: 0 0 0 2px #161618;
+}
+
+/* --------------------------------------------------------------------------
+   3. Money / Home (dark floral)
+   -------------------------------------------------------------------------- */
+
+.screen.money-screen.cash-home {
+  inset: 0;
+  padding: 0;
+  overflow-y: auto;
+  background: #000;
+  color: #fff;
+}
+
+.cash-home-top {
+  position: relative;
+  padding: calc(var(--safe-top) + 10px) calc(var(--ca-screen-x) + var(--safe-right)) 62px
+    calc(var(--ca-screen-x) + var(--safe-left));
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.04) 40%,
+      rgba(0, 0, 0, 0.42) 82%,
+      #000 100%
+    ),
+    url('/cash-floral.png') center 20% / cover no-repeat,
+    #0a0708;
+}
+
+.cash-home-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+}
+
+.cash-home-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cash-home-cardbtn {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 128px;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #3b3b3f 0%, #313135 27%, #29292c 28%, #222225 100%);
+  box-shadow:
+    0 24px 44px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  text-align: left;
+  transition: transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-home-cardbtn:active {
+  transform: scale(0.985);
+}
+
+.cash-home-cardpill {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.cash-home-cardmark {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.cash-home-sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  padding: 26px calc(var(--ca-screen-x) + var(--safe-right))
+    calc(var(--ca-screen-bottom) + 8px) calc(var(--ca-screen-x) + var(--safe-left));
+  border-radius: 28px 28px 0 0;
+  background: #000;
+  box-shadow: 0 -20px 44px rgba(0, 0, 0, 0.4);
+}
+
+.cash-balance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cash-balance-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.cash-balance-link svg {
+  color: #9a9aa0;
+  margin-left: 2px;
+}
+
+.cash-balance-acct {
+  margin-left: 6px;
+  color: #9a9aa0;
+  font-variant-numeric: tabular-nums;
+}
+
+.cash-eye-btn {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-right: -8px;
+  border-radius: 50%;
+  color: #fff;
+  transition: transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-eye-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cash-eye-btn:active {
+  transform: scale(0.94);
+}
+
+.cash-balance-amount {
+  width: 100%;
+  margin-top: 4px;
+  color: #fff;
+  font-size: 64px;
+  font-weight: 790;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+
+.cash-balance-amount.masked {
+  color: #8e8e93;
+  letter-spacing: 0.02em;
+}
+
+.cash-home-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 34px 0 28px;
+}
+
+.cash-pill {
+  height: var(--ca-control-lg);
+  border-radius: 999px;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  transition:
+    transform var(--ca-dur-press) var(--ca-ease),
+    background var(--ca-dur-fast) var(--ca-ease),
+    color var(--ca-dur-fast) var(--ca-ease);
+}
+
+.cash-pill:active {
+  transform: scale(0.97);
+}
+
+.cash-pill-solid {
+  padding: 0 30px;
+  background: var(--ca-dark-surface-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.cash-pill-solid:hover {
+  background: #252528;
+}
+
+.cash-pill-ghost {
+  flex: 1;
+  height: var(--ca-control-lg);
+  padding: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.cash-pill-ghost:hover {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cash-home-wd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 22px;
+  background: var(--ca-dark-surface-1);
+  color: #fff;
+  text-align: left;
+}
+
+.cash-home-wd-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cash-home-wd-copy strong {
+  font-size: 14.5px;
+  font-weight: 640;
+}
+
+.cash-home-wd-copy span {
+  overflow: hidden;
+  color: #9a9aa0;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cash-home-wd > svg {
+  color: #8e8e93;
+}
+
+.cash-status-card {
+  margin-bottom: 16px;
+  padding: 20px 20px 18px;
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-dark-surface-1);
+}
+
+.cash-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cash-status-mark {
+  flex: none;
+  width: 18px;
+  height: 24px;
+  border: 2.5px solid var(--ca-green);
+  border-radius: 6px;
+}
+
+.cash-status-row strong {
+  flex: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.cash-status-note {
+  margin-left: auto;
+  color: #9a9aa0;
+  font-size: 13px;
+  font-weight: 550;
+  text-align: right;
+}
+
+.cash-status-bar {
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #2a2a2d;
+}
+
+.cash-status-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ca-green);
+  transition: width 0.4s var(--ca-ease);
+}
+
+.cash-status-fine {
+  margin: 10px 0 0;
+  color: #6f6f76;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Home applets restyled as dark product cards */
+.cash-home .applets.cash-home-applets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.cash-home .applet {
+  padding: 18px 20px;
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-dark-surface-1);
+  box-shadow: none;
+  transition: background var(--ca-dur-fast) var(--ca-ease);
+}
+
+.cash-home .applet:hover {
+  background: #1a1a1d;
+}
+
+.cash-home .applet-copy strong,
+.cash-home .applet-value {
+  color: #fff;
+}
+
+.cash-home .applet-sub {
+  color: #9a9aa0;
+}
+
+.cash-home .applet-sub.gain {
+  color: var(--ca-green);
+}
+
+.cash-home .applet-sub.loss {
+  color: #ff6b60;
+}
+
+.cash-home .applet-circle {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--ca-dark-surface-2);
+  color: var(--ca-green);
+}
+
+.cash-home .applet:nth-child(3) .applet-circle {
+  color: #fff;
+}
+
+.cash-home .sparkline {
+  color: var(--ca-green);
+}
+
+/* Home recent activity in dark */
+.cash-home .home-activity {
+  margin-top: 0;
+}
+
+.cash-home .home-activity .section-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 720;
+}
+
+.cash-home .text-btn {
+  color: var(--ca-green);
+  font-weight: 620;
+}
+
+.cash-home .home-activity-card {
+  padding: 4px 12px;
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-dark-surface-1);
+  box-shadow: none;
+}
+
+.cash-home .tx-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cash-home .tx-title,
+.cash-home .tx-amount {
+  color: #fff;
+}
+
+.cash-home .tx-amount.in {
+  color: var(--ca-green);
+}
+
+.cash-home .tx-sub,
+.cash-home .tx-when {
+  color: #9a9aa0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Activity (dark)
+   -------------------------------------------------------------------------- */
+
+.screen.activity-screen.cash-activity {
+  inset: 0;
+  padding: calc(var(--safe-top) + 14px) calc(var(--ca-screen-x) + var(--safe-right))
+    var(--ca-screen-bottom) calc(var(--ca-screen-x) + var(--safe-left));
+  overflow-y: auto;
+  background: #000;
+  color: #fff;
+}
+
+.cash-act-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0 4px;
+}
+
+.cash-act-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cash-people {
+  display: flex;
+  gap: 16px;
+  margin: 8px calc(-1 * var(--ca-screen-x)) 6px;
+  padding: 6px var(--ca-screen-x) 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cash-people::-webkit-scrollbar {
+  display: none;
+}
+
+.cash-person {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  width: 76px;
+  border-radius: 18px;
+}
+
+.cash-person-circle {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--ca-dark-surface-1);
+  transition: transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-person:active .cash-person-circle {
+  transform: scale(0.95);
+}
+
+.cash-person-circle .avatar {
+  box-shadow: none;
+}
+
+.cash-person-green {
+  background: var(--ca-green);
+  color: #06340f;
+}
+
+.cash-person-name {
+  max-width: 84px;
+  overflow: hidden;
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cash-act-group {
+  margin-top: 14px;
+}
+
+.cash-act-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 14px 0 6px;
+}
+
+.cash-act-heading h2,
+.cash-act-month {
+  margin: 0;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.cash-act-month {
+  margin: 26px 0 6px;
+}
+
+.cash-filter-btn {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9a9aa0;
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    color var(--ca-dur-fast) var(--ca-ease);
+}
+
+.cash-filter-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.cash-filter-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--ca-green);
+  color: var(--ca-green-ink);
+  font-size: 10.5px;
+  font-weight: 760;
+}
+
+.cash-tx-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cash-tx-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 0;
+  border-radius: 16px;
+  text-align: left;
+  transition: background var(--ca-dur-fast) var(--ca-ease);
+}
+
+.cash-tx-row:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.cash-tx-row:active {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cash-tx-media {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.cash-tx-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cash-tx-title {
+  overflow: hidden;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cash-tx-sub {
+  overflow: hidden;
+  color: var(--ca-dark-text-2);
+  font-size: 15.5px;
+  line-height: 1.32;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cash-tx-when {
+  overflow: hidden;
+  color: #a0a0a6;
+  font-size: 15px;
+  line-height: 1.32;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cash-tx-amt {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding-left: 6px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.cash-tx-row.is-declined .cash-tx-amt {
+  color: #8e8e93;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.cash-tx-row.is-declined .cash-tx-title {
+  color: #b8b8bd;
+}
+
+.act-ic {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.act-ic-cash,
+.act-ic-income {
+  background: var(--ca-green);
+  color: var(--ca-green-ink);
+}
+
+.act-ic-btc {
+  background: var(--ca-orange);
+  color: #fff;
+}
+
+.act-ic-stock {
+  background: #0f7a2a;
+  color: #fff;
+}
+
+.act-ic-card {
+  background: var(--ca-dark-surface-3);
+  color: #fff;
+}
+
+.act-ic-mono {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+/* Activity filter sheet */
+.cash-filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cash-filter-label {
+  color: var(--ca-text-2);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cash-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cash-chip {
+  height: 42px;
+  padding: 0 17px;
+  border-radius: 999px;
+  background: var(--ca-surface-2);
+  color: var(--ca-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    color var(--ca-dur-fast) var(--ca-ease);
+}
+
+.cash-chip.active {
+  background: var(--ca-black);
+  color: #fff;
+}
+
+.cash-filter-select {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--ca-radius-control);
+  background: var(--ca-surface-2);
+  color: var(--ca-ink);
+  font-size: 15.5px;
+  font-weight: 550;
+}
+
+.cash-filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cash-filter-actions .btn {
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   5. Virtual card (dark floral)
+   -------------------------------------------------------------------------- */
+
+.screen.card-screen.cash-card-screen {
+  inset: 0;
+  padding: calc(var(--safe-top) + 10px) calc(var(--ca-screen-x) + var(--safe-right))
+    var(--ca-screen-bottom) calc(var(--ca-screen-x) + var(--safe-left));
+  overflow-y: auto;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.26) 0%,
+      rgba(0, 0, 0, 0.04) 32%,
+      rgba(0, 0, 0, 0.46) 74%,
+      #000 100%
+    ),
+    url('/cash-floral.png') center 18% / cover no-repeat,
+    #080607;
+  color: #fff;
+}
+
+.cash-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cash-card-title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cash-card-title h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cash-card-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9.5px;
+  font-weight: 720;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cash-vcard-wrap {
+  padding-top: 48px;
+}
+
+.cash-vcard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0d0d0f;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transform: rotate(-1.6deg);
+}
+
+.cash-vcard-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  padding: 0 16px 0 20px;
+  background: linear-gradient(180deg, #616165 0%, #47474b 100%);
+}
+
+.cash-vcard-preview {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: 0.16em;
+}
+
+.cash-vcard-eye {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-vcard-eye:hover {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.cash-vcard-eye:active {
+  transform: scale(0.94);
+}
+
+.cash-vcard-body {
+  padding: 28px 22px 24px;
+}
+
+.cash-vcard-number {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 26px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.cash-vcard-group {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.cash-vcard-group.last {
+  font-size: 32px;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.cash-vcard-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cash-vcard-holder {
+  min-width: 0;
+  overflow: hidden;
+  color: #f4f4f5;
+  font-size: 16px;
+  font-weight: 560;
+  letter-spacing: 0.07em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.cash-vcard-brand {
+  flex: none;
+  color: #fff;
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.cash-vcard-meta {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+  color: #e4e4e7;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.cash-vcard .frozen-overlay {
+  border-radius: 20px;
+}
+
+.cash-card-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 64px 6px 40px;
+}
+
+.cash-card-tools .ca-glass-btn {
+  width: 58px;
+  height: 58px;
+  background: rgba(28, 28, 30, 0.78);
+}
+
+.cash-tool-btn.is-locked {
+  color: var(--ca-green);
+}
+
+.cash-atm-promo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 122px;
+  padding: 20px 20px 20px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--ca-radius-card);
+  background: #0b0b0c;
+  text-align: left;
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-atm-promo:hover:not(:disabled) {
+  background: #111113;
+}
+
+.cash-atm-promo:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.cash-atm-promo:disabled {
+  opacity: 0.75;
+}
+
+.cash-atm-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cash-atm-copy strong {
+  color: #fff;
+  font-size: 21px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+}
+
+.cash-atm-copy span {
+  color: #9a9aa0;
+  font-size: 13.5px;
+}
+
+.cash-atm-art {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 112px;
+  height: 100px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--ca-green);
+  color: var(--ca-green-ink);
+}
+
+.cash-atm-art::before {
+  position: absolute;
+  width: 92px;
+  height: 62px;
+  border: 10px solid rgba(4, 20, 10, 0.14);
+  border-radius: 50%;
+  content: '';
+  transform: rotate(-24deg);
+}
+
+.cash-atm-band {
+  position: absolute;
+  bottom: 17px;
+  left: 26px;
+  width: 60px;
+  height: 10px;
+  border-radius: 6px;
+  background: rgba(4, 20, 10, 0.18);
+  transform: rotate(-18deg);
+}
+
+.cash-card-note {
+  margin: 14px 6px 22px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.cash-card-panel {
+  margin-bottom: 16px;
+  padding: 18px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--ca-radius-card);
+  background: #0d0d0f;
+}
+
+.cash-panel-title {
+  margin: 0 6px 10px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.cash-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cash-panel-count {
+  margin-bottom: 10px;
+  color: #8e8e93;
+  font-size: 13px;
+}
+
+.cash-panel-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 10px 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--ca-green);
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.cash-card-screen .control-list {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cash-card-screen .control-row {
+  padding: 12px 6px;
+}
+
+.cash-card-screen .control-row + .control-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cash-card-screen .control-icon {
+  background: var(--ca-dark-surface-2);
+  color: #fff;
+}
+
+.cash-card-screen .control-icon.blue {
+  color: #6ea8ff;
+}
+
+.cash-card-screen .control-icon.green {
+  color: var(--ca-green);
+}
+
+.cash-card-screen .control-copy strong {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 620;
+}
+
+.cash-card-screen .control-copy span {
+  color: #8e8e93;
+  font-size: 13px;
+}
+
+.cash-card-screen .tx-list {
+  background: transparent;
+  box-shadow: none;
+}
+
+.cash-card-screen .tx-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cash-card-screen .tx-title,
+.cash-card-screen .tx-amount {
+  color: #fff;
+}
+
+.cash-card-screen .tx-amount.in {
+  color: var(--ca-green);
+}
+
+.cash-card-screen .tx-sub,
+.cash-card-screen .tx-when {
+  color: #8e8e93;
+}
+
+.cash-card-screen .empty-card {
+  background: var(--ca-dark-surface-1);
+  color: #9a9aa0;
+}
+
+.cash-card-screen .empty-card strong {
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   6. Pay keypad (green)
+   -------------------------------------------------------------------------- */
+
+.pay-flow.pay-green.cash-pay {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+  background: var(--ca-green-pay);
+  color: var(--ca-green-ink);
+}
+
+.cash-pay-head {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: calc(var(--safe-top) + 14px) calc(18px + var(--safe-right)) 4px
+    calc(18px + var(--safe-left));
+}
+
+.cash-pay-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cash-pay-side-end {
+  justify-content: flex-end;
+}
+
+.cash-pay-circle {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--ca-green-ink);
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-pay-circle:hover {
+  background: rgba(0, 0, 0, 0.17);
+}
+
+.cash-pay-circle:active {
+  transform: scale(0.94);
+}
+
+.cash-pay-avatar {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.cash-pay-avatar .avatar {
+  box-shadow: none;
+}
+
+.cash-pay-handle {
+  display: block;
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pay-green.cash-pay .pay-amount-wrap {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 72px 20px 0;
+  text-align: center;
+}
+
+.pay-green.cash-pay .pay-amount,
+.pay-green.cash-pay .pay-amount.empty {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--ca-green-ink);
+  font-size: 98px;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.pay-green.cash-pay .pay-currency {
+  margin-right: 1px;
+  font-size: 72px;
+  font-weight: 800;
+}
+
+.cash-pay-who {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.11);
+  color: var(--ca-green-ink);
+  font-size: 14px;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.pay-green.cash-pay .pay-error {
+  min-height: 18px;
+  margin-top: 0;
+  color: #5c0b05;
+  font-weight: 650;
+}
+
+.pay-green.cash-pay .cash-pay-keypad {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 2px 26px 0;
+}
+
+.pay-green.cash-pay .numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px 0;
+  width: 100%;
+  max-width: 340px;
+}
+
+.pay-green.cash-pay .pay-keypad .num-key {
+  height: 66px;
+  border-radius: 18px;
+  background: transparent;
+  color: var(--ca-green-ink);
+  font-size: 34px;
+  font-weight: 590;
+  letter-spacing: -0.01em;
+}
+
+.pay-green.cash-pay .pay-keypad .num-key:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.pay-green.cash-pay .pay-keypad .num-key:active {
+  background: rgba(0, 0, 0, 0.12);
+  transform: scale(0.97);
+}
+
+.pay-green.cash-pay .pay-keypad .num-key-util {
+  background: transparent;
+  color: var(--ca-green-ink);
+}
+
+.cash-pay-actions {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 8px calc(24px + var(--safe-right)) 6px calc(24px + var(--safe-left));
+}
+
+.cash-pay-pill {
+  height: var(--ca-control-lg);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.13);
+  color: var(--ca-green-ink);
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  transition:
+    background var(--ca-dur-fast) var(--ca-ease),
+    transform var(--ca-dur-press) var(--ca-ease);
+}
+
+.cash-pay-pill:hover {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.cash-pay-pill:active {
+  transform: scale(0.97);
+}
+
+.cash-pay-nav {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  padding: 6px calc(14px + var(--safe-right)) calc(14px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+}
+
+.cash-pay-nav .cash-nav {
+  width: var(--ca-nav-width);
+}
+
+/* --------------------------------------------------------------------------
+   7. Light working screens
+   -------------------------------------------------------------------------- */
+
+/* Profile */
+.profile-hero {
+  padding: 8px 0 22px;
+}
+
+.profile-hero h2 {
+  font-size: 24px;
+  font-weight: 740;
+  letter-spacing: -0.035em;
+}
+
+.cashtag-btn {
+  color: var(--ca-green-strong);
+}
+
+.profile-stats button {
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-surface-2);
+  box-shadow: none;
+}
+
+.profile-stats button:hover {
+  background: var(--ca-surface-3);
+}
+
+.profile-stats span {
+  color: var(--ca-text-2);
+  font-size: 12.5px;
+}
+
+.profile-stats strong {
+  font-size: 23px;
+  font-weight: 750;
+}
+
+.menu-section {
+  margin-bottom: 22px;
+}
+
+.menu-label {
+  margin: 0 0 8px 6px;
+  color: var(--ca-text-3);
+  font-size: 11.5px;
+  font-weight: 680;
+  letter-spacing: 0.08em;
+}
+
+.menu-card {
+  padding: 2px 16px;
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-surface-2);
+  box-shadow: none;
+}
+
+.menu-row {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--ca-divider);
+}
+
+.menu-icon {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  color: var(--ca-ink);
+}
+
+.menu-row-label {
+  font-size: 15.5px;
+  font-weight: 560;
+}
+
+/* Cashier */
+.cashier-balance-card {
+  border-radius: var(--ca-radius-card);
+  background: var(--ca-ink);
+}
+
+.cashier-row {
+  border-radius: var(--ca-radius-tile);
+  background: var(--ca-surface-2);
+  box-shadow: none;
+}
+
+.cashier-row-copy strong {
+  font-size: 15.5px;
+  font-weight: 620;
+}
+
+.cashier-row-copy span {
+  color: var(--ca-text-2);
+}
+
+.cashier-section .section-title {
+  font-size: 20px;
+}
+
+/* Invest */
+.segmented button {
+  height: 38px;
+  border-radius: 999px;
+  background: var(--ca-surface-2);
+  font-weight: 620;
+}
+
+.segmented button.active {
+  background: var(--ca-black);
+  color: #fff;
+}
+
+.asset-name {
+  font-size: 21px;
+}
+
+.asset-big {
+  font-weight: 780;
+  letter-spacing: -0.05em;
+}
+
+/* Generic flow screens and sheets */
+.flow-title {
+  color: var(--ca-ink);
+  font-size: 18px;
+  font-weight: 660;
+}
+
+.flow-header {
+  padding-right: calc(16px + var(--safe-right));
+  padding-left: calc(16px + var(--safe-left));
+}
+
+.pay-pick-title h1 {
+  font-weight: 780;
+}
+
+.person-row {
+  border-radius: 16px;
+}
+
+/* Account Administration (inside Profile) */
+.account-portal-flow {
+  background: var(--ca-white);
+}
+
+.account-portal-flow .flow-header {
+  background: var(--ca-white);
+}
+
+.account-portal-flow .portal-tabs {
+  padding: 6px 16px 10px;
+  border-bottom: 0;
+  background: var(--ca-white);
+}
+
+.account-portal-flow .portal-tab {
+  padding: 9px 15px;
+  background: var(--ca-surface-2);
+  color: var(--ca-ink);
+  font-size: 13.5px;
+  font-weight: 620;
+}
+
+.account-portal-flow .portal-tab.active {
+  background: var(--ca-black);
+  color: #fff;
+}
+
+.portal-section h2 {
+  margin: 16px 0 4px;
+  color: var(--ca-ink);
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+}
+
+.portal-card-row,
+.portal-list li {
+  border-radius: 18px;
+  background: var(--ca-surface-2);
+}
+
+.portal-form {
+  padding: 16px;
+  border-radius: 20px;
+  background: var(--ca-surface-2);
+  box-shadow: none;
+}
+
+.portal-form input,
+.portal-form select,
+.portal-field {
+  border-radius: 14px;
+  background: #fff;
+}
+
+.portal-actions button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--ca-ink);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 620;
+}
+
+.portal-actions button:hover {
+  background: #2c2c30;
+}
+
+.portal-error {
+  border-radius: 16px;
+}
+
+/* Sign in / auth screens use the existing dark stage; align type and pills */
+.signin-screen .btn {
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes caScreenIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes caSheetUp {
+  from {
+    opacity: 0.7;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small-screen refinements
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 380px) {
+  .cash-home-cardbtn {
+    height: 116px;
+  }
+
+  .cash-balance-amount {
+    font-size: 56px;
+  }
+
+  .cash-act-heading h2,
+  .cash-act-month {
+    font-size: 27px;
+  }
+
+  .cash-tx-title,
+  .cash-tx-amt {
+    font-size: 16.5px;
+  }
+
+  .cash-tx-sub,
+  .cash-tx-when {
+    font-size: 14px;
+  }
+
+  .cash-vcard-body {
+    padding: 24px 18px 22px;
+  }
+
+  .cash-vcard-group {
+    font-size: 20px;
+  }
+
+  .cash-vcard-group.last {
+    font-size: 28px;
+  }
+
+  .cash-vcard-holder {
+    font-size: 14.5px;
+  }
+
+  .cash-atm-copy strong {
+    font-size: 19px;
+  }
+
+  .cash-atm-art {
+    width: 96px;
+    height: 92px;
+  }
+
+  .pay-green.cash-pay .pay-amount,
+  .pay-green.cash-pay .pay-amount.empty {
+    font-size: 82px;
+  }
+
+  .pay-green.cash-pay .pay-currency {
+    font-size: 60px;
+  }
+
+  .pay-green.cash-pay .pay-keypad .num-key {
+    height: 62px;
+    font-size: 31px;
+  }
+
+  .cash-pay-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cash-pay-avatar {
+    width: 46px;
+    height: 46px;
+  }
+
+  .cash-pay-handle {
+    width: 42px;
+  }
+
+  .cash-pay-pill {
+    font-size: 17.5px;
+  }
+}
+
+@media (max-height: 700px) {
+  .pay-green.cash-pay .pay-amount-wrap {
+    padding-top: 26px;
+  }
+
+  .pay-green.cash-pay .pay-amount,
+  .pay-green.cash-pay .pay-amount.empty {
+    font-size: 80px;
+  }
+
+  .pay-green.cash-pay .pay-keypad .num-key {
+    height: 56px;
+    font-size: 30px;
+  }
+
+  .cash-vcard-wrap {
+    padding-top: 26px;
+  }
+
+  .cash-card-tools {
+    margin: 30px 6px 22px;
+  }
+}

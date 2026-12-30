@@ -1,0 +1,100 @@
+001 ppjw48ssnjg7f2pn5n-lg-998ea181.webp :: Login and signup step prompting for a phone number with legal terms and an email option.
+002 pp90dpgx746qr5a0bx-lg-f42cf92e.webp :: Green splash screen with a centered black dollar sign app icon.
+003 ppg30f6knpv931pbyv-lg-f9289743.webp :: Blank black debit card canvas with drawing and stamp editing tools.
+004 pp7mnhvdt2bdcjkjhv-lg-b4b81610.webp :: Welcome screen introducing zero fee money management with graphic elements and a Get started button.
+005 ppz45dvbwz2fh668ya-lg-b17db74c.webp :: Employer name text input screen filled in with company name and a next button.
+006 ppxf73gd4w68cftvfj-lg-27cafadc.webp :: Stock investing introduction with animated ticker tags and a buy button.
+007 pph4chhy9gxe8va6xg-lg-5b2c70de.webp :: Phone number entry form filled in with an active Next button and back navigation.
+008 ppfy76xtpzj2me22rc-lg-bea2aec7.webp :: Selected relationship option showing parent checked with an enabled continue button.
+009 ppengh0xr71mk3d73f-lg-f7e8174c.webp :: Verification code input prompt with resend timer and next action button.
+010 ppmdqwnnh7ypzd232j-lg-f396730d.webp :: Menu for bitcoin options, display currency settings, and news feed cards at the bottom.
+011 ppp5xnav5g2em0v39q-lg-0a9edaf6.webp :: SMS confirmation code entered into a text field with active Next button.
+012 ppt3ajha7rjbe1fsgr-lg-0db3f54e.webp :: Debit card linking form with fields for card number, expiration date, CVV, and ZIP code.
+013 ppcz2g3s1jnjg5v2wx-lg-b5203a4d.webp :: Bottom sheet modal offering options to create a personal, business, or link an existing account.
+014 ppg2ss03vgnn6jjs5s-lg-e5b4e95a.webp :: Completed debit card entry screen with active Link Card button and skip option.
+015 ppv868dfz1jte7am3a-lg-919d14a6.webp :: Form fields for entering legal first and last name with an explanation text and Next button.
+016 ppqh25b60wgrymczv0-lg-3b749176.webp :: Completed first and last name input fields with Next button active.
+017 ppanp3bn74ewcj5kht-lg-ce43fae3.webp :: Date of birth entry field filled with numerical date format and a Next button below.
+018 ppj1v7we22rmvysdbc-lg-cb2593a9.webp :: Text input field for choosing a Cashtag username with preview URL and a Next button.
+019 ppb7zpvah8cs2dcshh-lg-16cd9b0a.webp :: Account security options explanation with list of triggers and action buttons at the bottom.
+020 ppgybhv6dy86mxc75r-lg-fec50828.webp :: Empty four-digit PIN entry dots with prompt to create a security PIN.
+021 ppm0my4sgj9bxmejcv-sm-4e525ea5.webp :: Partially filled four-digit PIN entry showing three filled dots and one empty dot.
+022 ppx836kb7rccx8r24y-sm-f5c8a40f.webp :: PIN confirmation screen with three filled dots and prompt to confirm the PIN.
+023 ppbcn9ap43yk9zh2td-sm-11263e7a.webp :: Notification permission request with explanation of benefits and action buttons.
+024 ppk5ahqgprdrrzn0ft-sm-9148a313.webp :: Introduction to the debit card feature highlighting benefits and card illustration.
+025 ppnf397082n6tvwa1c-sm-4db79526.webp :: Debit card benefits screen scrolled down to show terms and FDIC insurance disclosures.
+026 ppjzr8ehzwwte5vt63-sm-278f4f51.webp :: Card design gallery showing a heart-shaped lock card design marked as sold out.
+027 ppy9smxwjf7e476q6z-sm-be75668c.webp :: Card selection carousel showcasing the free matte black card design.
+028 ppyr3gdkbtm9v6b2w2-sm-6691d2e1.webp :: Black debit card details with options to customize or order the card for free.
+029 ppftn9rpj8azyb3taq-sm-1b2e3d7c.webp :: Debit card preview with options to customize or order for free.
+030 ppdtc2ywd6qchjtdhf-sm-baaeeb2c.webp :: Security features list for the debit card with order options.
+031 ppabrpfg0egasf4pyk-sm-6f271ff7.webp :: Shipping address input field for card delivery.
+032 ppjqxmrpbc24ydbs96-sm-5a9cbaee.webp :: Address search bar with autocomplete suggestion for card delivery.
+033 pp7zg78eazyq3vv1fx-sm-c292e8a0.webp :: Expanded mailing address form with street, city, state, and ZIP fields.
+034 ppk36qwgaeryv5kb9d-sm-028036f1.webp :: Identity verification prompt with security notice and consent agreement.
+035 ppvtmac6ta6d6j5mcm-sm-feb9682c.webp :: Social Security number input field with security encryption badge.
+036 pp46jxn7h89fbf44wf-sm-fcf74bf0.webp :: Social Security number input with entered value obscured for privacy.
+037 ppeg2rdcpwwd4hrnsj-sm-c722266f.webp :: Fee schedule and card terms breakdown for debit card ordering.
+038 ppck5kqp8drrpaepb1-sm-a6fbdc2c.webp :: Regulatory legal disclosure text and fee details with a continue button.
+039 ppc53escra0t77bcpn-sm-ad359336.webp :: Empty PIN confirmation screen with four unfilled digit dots.
+040 ppfpf1sf2zcgx6rxc9-sm-a0445d0d.webp :: Partially entered PIN confirmation code with three filled dots.
+041 ppqmjm1gkf6wkqe6fk-sm-3ad9b3fd.webp :: Card ready confirmation prompt with button to add to Apple Wallet.
+042 ppzzz0npz6611jeevm-sm-bbe34b15.webp :: Invite friends contacts list offering referral bonus rewards.
+043 ppbe5v8p2s7t44cmg6-sm-8d72c8e7.webp :: Scrolled contacts invitation list with invite reward buttons.
+044 ppg844730rm8ymxkfb-sm-73bb30f2.webp :: Minimal welcome screen with a green checkmark icon in the center.
+045 ppr8mkwr1nr7ne3nce-sm-5e5620b3.webp :: Green home screen with a numerical keypad and Pay and Request action buttons.
+046 pp6s5yw4h7kepsa5na-sm-8dce59bd.webp :: Card canvas with handwritten text drawn in white ink.
+047 pp6nxmsqr4w9gcgfjk-sm-e97175b6.webp :: Grid of stamp icons available for decorating the card.
+048 ppey6h1f0g2bwymwma-sm-170f169c.webp :: Stamp picker screen showing various graphic icon options in a grid.
+049 pptfrkahbc1h714qgq-sm-258f0d61.webp :: Stamp picker with a helmet icon selected in green.
+050 ppqebsc1zs4amc0mfx-sm-f2e19278.webp :: Card preview showing added handwritten text and a helmet stamp sticker.
+051 ppv67tm9chxtrhpc97-sm-c9b207f5.webp :: Preview of the customized black card with an option to edit personalization.
+052 ppnatwap5097860p5c-sm-670b7846.webp :: Informational page explaining identity verification requirements and required documents.
+053 ppe939gxpb18633ctz-sm-16763673.webp :: Keypad screen displaying an entered amount of $1 with Pay, Request, and Pool options.
+054 pptsjc37jtgznyjyw9-sm-f3309640.webp :: Payment note input field in a bottom sheet with an open virtual keyboard.
+055 ppd4sacpe4mnwd1zsa-sm-1324a8bf.webp :: Entered payment note in a bottom sheet with an active Continue button.
+056 ppsa4r595j9q6x8fv8-sm-f048d71b.webp :: Money request options sheet offering to share a link or add a recipient.
+057 pphfh8zfdhe88d0wsr-sm-62ec8000.webp :: Recipient selection sheet with a search bar and a list of suggested contacts.
+058 ppdw0dkyzk1wr3nbrr-sm-312fab78.webp :: Recipient search view showing contact list and recent user suggestions.
+059 ppqbtffepj0sxt8zbk-sm-78c9675c.webp :: Recipient profile and shared transaction history details.
+060 ppsenpr9revnd8t7a4-sm-e6eeaa5e.webp :: Confirmation bottom sheet to send a payment request to the chosen recipient.
+061 ppam4aqh9djve4j7b1-sm-792c8737.webp :: Success screen confirming that the money request was sent.
+062 ppnwjqs388czmx7djq-sm-46ecba5c.webp :: Activity feed listing pending and past transactions with a promotional banner at top.
+063 ppbnvxjre3n372g0wq-sm-5f43ef85.webp :: Bottom sheet to select a recipient to pay, featuring a search bar, contact list, and tooltip.
+064 ppphqabpxz06scc71n-sm-6305693e.webp :: Search results list showing matching users to pay inside a bottom sheet.
+065 pp8pyaty364p0jt8mz-sm-e6288a68.webp :: Bottom sheet with text input field and virtual keyboard to add a required note for payment.
+066 ppb8wfxanpedgkdd5s-sm-3f548ea8.webp :: Payment note entered with an enabled review button and virtual keyboard visible.
+067 pps58hs5t2zxwa3naq-sm-c62b28fc.webp :: Payment review sheet detailing amount, recipient, note, funding source, and pay button.
+068 ppavvzn6dp9pekf2kx-sm-ce9fe61d.webp :: Confirmation screen displaying a green checkmark indicating successful money transfer.
+069 pp3sp55sr1yqjkq79x-sm-0162614b.webp :: Payment receipt showing amount sent, recipient info, payment source, and transaction status.
+070 pp4h6afaem00jsxeq2-sm-9f551737.webp :: Transaction details view with transaction ID, support options, and legal entity information.
+071 ppqyzhkv1vcw91w1f6-sm-7b2f99bd.webp :: Legal disclosures and regulatory notice at the bottom of a payment receipt.
+072 pp8dchzww002qd75v7-sm-1eff8860.webp :: Radio button options for selecting the type of issue with a payment.
+073 ppdvhrfct78py5ebkx-sm-391b5e2e.webp :: Issue selection list with the 'None of these apply to me' option chosen.
+074 pp27tjmnkee6tve8t0-sm-40a57b0e.webp :: Transaction confirmation question asking if the user made the specified payment.
+075 pptvp5abjfdhjwkyba-sm-3ec0a406.webp :: Payment confirmation question with 'Yes, but there\'s a problem' selected.
+076 pp2vfba8a4yjt0338p-sm-eb47ca16.webp :: Information screen explaining how the dispute investigation process works.
+077 pp3sdzpgnt86q8s7zd-sm-16465574.webp :: Warning notice emphasizing truthful reporting and the consequences of fraud.
+078 pp0ksg0nhyxxsmfds8-sm-01d9ae4c.webp :: Checklist of helpful documents to prepare before filing a transaction dispute.
+079 pppqys4wxn71bdrzdm-sm-fbf0f961.webp :: Radio button choices asking for the reason behind disputing a transaction.
+080 pp4frqnenw9txw8g31-sm-d7548c61.webp :: Radio button options asking why a transaction is being disputed.
+081 pptjemv7cn5bbbpba5-sm-65f8907b.webp :: Text area input asking for details about the transaction dispute.
+082 pp7e4a6h7rdqnsbw4y-sm-3a02b27b.webp :: Summary list reviewing previously entered dispute responses.
+083 ppfz6a4awgb7fk5bxs-sm-86a4bcd3.webp :: Contact email confirmation prompt with unselected yes and no options.
+084 pp27q8j3ekzn5j6xmn-sm-fd0d5906.webp :: Contact email confirmation prompt with yes option selected.
+085 ppy2gvqt3wgzbk1jqc-sm-af7f9634.webp :: Dispute submission notice explaining investigation timeline and terms.
+086 pprp808k8ck0f0j2mr-sm-dbc58b5d.webp :: Success message indicating dispute is submitted and being processed.
+087 pppme6v2f61q5qc17e-sm-a9dc97c8.webp :: Dispute details showing status timeline and transaction info.
+088 pp68564jbnwkkzcxh9-sm-08aea7dd.webp :: Summary of a submitted transaction dispute report with details and answers.
+089 ppzmy3bg3s49wf3jwh-sm-e39f9b8e.webp :: Bottom sheet explaining nearby payments using Bluetooth with an allow button.
+090 ppb2y00fr1aasa9btg-sm-0ce915be.webp :: Radar grid searching for nearby people to send or receive payments.
+091 pppdd0z9fb76xm6kpa-sm-72a6098d.webp :: Profile visibility status on a radar map for nearby payments with toggle tabs.
+092 ppejhhvzvfgr9m2f65-sm-2abb706e.webp :: Feature overview explaining nearby Bluetooth payments with mockup graphic and benefits.
+093 ppgrvkqbpt8sg5xhwh-sm-9946d437.webp :: Information page outlining nearby payments benefits and expandable help topics.
+094 pp5k45kmwvram5xqmj-sm-efad2af2.webp :: Step-by-step instructions on how to pay nearby users using Bluetooth.
+095 pp0t0mnavecy3egkwq-sm-e842f160.webp :: Camera viewfinder interface for scanning a payment QR code.
+096 ppax5rt3b0ma0dphvs-sm-5904b7f0.webp :: Personal QR code display screen for receiving payments.
+097 ppzrjmgkty7d3wcg9a-sm-9a169245.webp :: Money hub showing zero cash balance, action buttons to add or withdraw funds, and featured promotions.
+098 ppzqkm9v0jvyg0w3tv-sm-36e8dbfe.webp :: Cash balance overview showing two dollars, savings balance, and status indicators.
+099 pps5ne5p9skf6m1933-sm-53cc5251.webp :: Explore features list with promo cards for mobile plans, stocks, pools, savings, and bitcoin.
+100 pp7f5x14awge5bk4mh-sm-99b39d05.webp :: Dashboard list showing monthly earnings, tax filing link, mobile service, and rewards.

@@ -1,0 +1,31 @@
+{
+  "name": "cash-app-clone",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "migrate:export": "node scripts/migrate/export-d1.mjs",
+    "migrate:import": "node scripts/migrate/import-supabase.mjs",
+    "migrate:verify": "node scripts/migrate/verify-migration.mjs",
+    "test:backend": "node scripts/migrate/test-sql.mjs && node scripts/migrate/test-worker.mjs && node scripts/migrate/test-migration.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "lucide-react": "^0.468.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "wrangler": "^4.177.0"
+  }
+}

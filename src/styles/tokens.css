@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Design tokens for the Cash App-inspired redesign.
+   All token names are original to this project. Public brand anchors verified
+   from design.cash.app: Cash Green #00E013, Ink #191919, Paper #F5F5F5.
+   ========================================================================== */
+
+:root {
+  /* Brand and semantics */
+  --ca-green: #00e013;
+  --ca-green-pay: #00d632;
+  --ca-green-strong: #00a816;
+  --ca-green-ink: #04140a;
+  --ca-green-soft: rgba(0, 224, 19, 0.14);
+  --ca-red: #ff3b30;
+  --ca-orange: #f7931a;
+  --ca-blue: #006aff;
+  --ca-warning: #ff9500;
+  --ca-success: #00a816;
+  --ca-danger: #ff3b30;
+
+  /* Light surfaces and text */
+  --ca-ink: #191919;
+  --ca-black: #000000;
+  --ca-paper: #f5f5f5;
+  --ca-white: #ffffff;
+  --ca-surface: #ffffff;
+  --ca-surface-2: #f2f2f4;
+  --ca-surface-3: #e8e8ec;
+  --ca-text: #000000;
+  --ca-text-2: #6e6e73;
+  --ca-text-3: #8e8e93;
+  --ca-border: rgba(0, 0, 0, 0.08);
+  --ca-divider: rgba(0, 0, 0, 0.06);
+  --ca-disabled-bg: #e8e8ec;
+  --ca-disabled-text: #a8a8ad;
+
+  /* Dark surfaces and text (Home, Activity, Virtual card) */
+  --ca-dark-bg: #000000;
+  --ca-dark-surface-1: #141416;
+  --ca-dark-surface-2: #1c1c1e;
+  --ca-dark-surface-3: #26262a;
+  --ca-dark-text: #ffffff;
+  --ca-dark-text-2: #c2c2c7;
+  --ca-dark-text-3: #9a9aa0;
+  --ca-dark-border: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --ca-font: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ca-text-display: clamp(54px, 15.5vw, 66px);
+  --ca-text-hero: 30px;
+  --ca-text-amount-xl: 92px;
+  --ca-text-title: 20px;
+  --ca-text-body: 16px;
+  --ca-text-secondary: 14px;
+  --ca-text-meta: 12.5px;
+  --ca-text-label: 11px;
+  --ca-track-tight: -0.045em;
+
+  /* Spacing (4-point scale) */
+  --ca-space-1: 4px;
+  --ca-space-2: 8px;
+  --ca-space-3: 12px;
+  --ca-space-4: 16px;
+  --ca-space-5: 20px;
+  --ca-space-6: 24px;
+  --ca-space-7: 28px;
+  --ca-space-8: 32px;
+  --ca-space-10: 40px;
+  --ca-space-12: 48px;
+  --ca-screen-x: 18px;
+  --ca-section-gap: 26px;
+  --ca-card-pad: 20px;
+  --ca-row-pad-y: 13px;
+
+  /* Radii */
+  --ca-radius-sheet: 28px;
+  --ca-radius-card: 26px;
+  --ca-radius-tile: 20px;
+  --ca-radius-control: 16px;
+  --ca-radius-pill: 999px;
+
+  /* Sizing */
+  --ca-touch-min: 44px;
+  --ca-control: 52px;
+  --ca-control-lg: 58px;
+  --ca-nav-width: 288px;
+  --ca-nav-bottom: calc(14px + var(--safe-bottom));
+  --ca-screen-bottom: calc(112px + var(--safe-bottom));
+
+  /* Elevation */
+  --ca-shadow-glass: 0 12px 34px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --ca-shadow-glass-dark: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ca-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.05);
+  --ca-shadow-sheet: 0 -20px 60px rgba(0, 0, 0, 0.25);
+
+  /* Motion */
+  --ca-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ca-dur-press: 120ms;
+  --ca-dur-fast: 180ms;
+  --ca-dur-screen: 280ms;
+  --ca-dur-sheet: 320ms;
+}
